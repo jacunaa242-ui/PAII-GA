@@ -1,0 +1,59 @@
+/* Desplazamiento suave al hacer clic en el menú */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1e293b;
+}
+
+/* Barra de navegación y pie de página en azul marino */
+.bg-marino {
+    background-color: #0f2942;
+}
+
+/* Portada principal */
+.portada {
+    background-color: #133b5c;
+    color: #ffffff;
+    padding: 60px 0;
+    border-bottom: 5px solid #38bdf8;
+}
+
+/* Foto de perfil circular y bien encuadrada */
+.foto-perfil {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 50%;
+    border: 4px solid #38bdf8;
+}
+
+/* Títulos de cada sección */
+.titulo-seccion {
+    color: #0f2942;
+    font-weight: bold;
+    border-bottom: 3px solid #38bdf8;
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 25px;
+}
+
+/* Borde celeste superior para las tarjetas */
+.tarjeta-cv {
+    border-top: 4px solid #0ea5e9;
+}
+
+/* Botón celeste personalizado */
+.btn-celeste {
+    background-color: #0ea5e9;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-celeste:hover {
+    background-color: #0284c7;
+    color: #ffffff;
+}
