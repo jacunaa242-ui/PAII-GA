@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Estado de conexión | API Offline</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="offline.js" defer></script>
+</head>
+<body>
+    <main>
+        <header class="page-heading">
+            <p class="eyebrow">API del navegador</p>
+            <h1>Estado de conexión</h1>
+            <p class="intro">Esta página detecta cambios de conexión y guarda sus archivos básicos para volver a abrirla sin internet.</p>
+        </header>
+
+        <section class="panel" aria-labelledby="connection-title">
+            <h2 id="connection-title">Conectividad</h2>
+            <div class="connection-status">
+                <span id="connectionIndicator" class="indicator" aria-hidden="true"></span>
+                <div>
+                    <p id="connectionState" class="connection-title" role="status" aria-live="polite">Comprobando conexión...</p>
+                    <p id="connectionMessage" class="description"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel cache-panel" aria-labelledby="cache-title">
+            <h2 id="cache-title">Disponibilidad sin conexión</h2>
+            <p id="cacheStatus" class="description" role="status" aria-live="polite">Preparando el modo sin conexión...</p>
+            <p class="hint">La primera visita requiere conexión. Después, el Service Worker puede cargar esta página y sus estilos desde la caché.</p>
+        </section>
+
+        <p class="note">El estado del navegador es una estimación: estar “en línea” no garantiza que Internet esté disponible.</p>
+    </main>
+</body>
+</html>

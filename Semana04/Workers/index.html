@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Web Workers | Suma en segundo plano</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="workers.js" defer></script>
+</head>
+<body>
+    <main>
+        <header class="page-heading">
+            <p class="eyebrow">API del navegador</p>
+            <h1>Web Workers</h1>
+            <p class="intro">Calcula una suma grande en segundo plano sin bloquear la página.</p>
+        </header>
+
+        <section class="panel" aria-labelledby="calculation-title">
+            <h2 id="calculation-title">Suma de números consecutivos</h2>
+            <p class="description">El Worker sumará todos los números desde 1 hasta el límite que elijas.</p>
+
+            <div class="controls">
+                <div class="field">
+                    <label for="limite">Límite (máximo 50 000 000)</label>
+                    <input id="limite" type="number" min="1" max="50000000" step="1" value="20000000" required>
+                </div>
+                <button id="btnIniciar" type="button">Iniciar cálculo</button>
+                <button id="btnCancelar" class="secondary-button" type="button" disabled>Cancelar</button>
+            </div>
+
+            <label class="progress-label" for="progreso">Progreso</label>
+            <progress id="progreso" value="0" max="100"></progress>
+            <p id="estado" class="status" role="status" aria-live="polite">Listo para iniciar.</p>
+            <p id="resultado" class="result" aria-live="polite"></p>
+        </section>
+
+        <p class="hint">Para usar Web Workers, abre esta página desde un servidor local (por ejemplo, Live Server).</p>
+    </main>
+</body>
+</html>

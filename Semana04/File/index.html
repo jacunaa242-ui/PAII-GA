@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Explorador de archivos | API File</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <header class="page-heading">
+            <p class="eyebrow">API del navegador</p>
+            <h1>Explorador de archivos</h1>
+            <p class="intro">Selecciona uno o varios archivos para consultar sus detalles y ver una vista previa compatible.</p>
+        </header>
+
+        <section class="panel" aria-labelledby="selection-title">
+            <h2 id="selection-title">Seleccionar archivos</h2>
+            <div class="file-picker">
+                <label for="fileInput">Elegir archivos</label>
+                <input type="file" id="fileInput" multiple>
+                <p class="hint">Puedes seleccionar varios archivos a la vez. No se suben a ningún servidor.</p>
+            </div>
+            <div class="selection-actions">
+                <span id="fileCount" class="file-count">Ningún archivo seleccionado</span>
+                <button id="clearButton" class="secondary-button" type="button" disabled>Limpiar selección</button>
+            </div>
+        </section>
+
+        <p id="status" class="status" role="status" aria-live="polite">Selecciona archivos para comenzar.</p>
+
+        <section class="results" aria-labelledby="results-title">
+            <h2 id="results-title" class="visually-hidden">Archivos seleccionados</h2>
+            <ul id="fileList" class="file-list"></ul>
+        </section>
+    </main>
+    <script src="file.js"></script>
+</body>
+</html>
