@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Storage</title>
+</head>
+<body>
+    <h1>Web Storage</h1>
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" placeholder="Ingrese su nombre" autocomplete="name">
+    <button id="btnGuardar" type="button">Guardar</button>
+    <button id="btnBORRAR" type="button">Borrar</button>
+
+    <p><strong>Local Storage:</strong> <span id="local-storage"></span></p>
+    <p><strong>Session Storage:</strong> <span id="session-storage"></span></p>
+    <p id="resultado" role="status" aria-live="polite"></p>
+
+    <script src="webstorage.js"></script>
+</body>
+</html>
