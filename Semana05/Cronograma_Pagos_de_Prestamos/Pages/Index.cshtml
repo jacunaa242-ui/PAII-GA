@@ -1,0 +1,84 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cronograma de pagos";
+}
+
+<div class="container py-4">
+    <div class="text-center mb-4">
+        <h1>Cronograma de pagos de un préstamo</h1>
+        <p class="text-muted">Sistema de amortización francés</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">Datos del préstamo</div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="Cliente" class="form-label">Cliente</label>
+                            <input asp-for="Cliente" type="text" class="form-control" placeholder="Nombre del cliente" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="MontoPrestamo" class="form-label">Monto Préstamo</label>
+                            <input asp-for="MontoPrestamo" type="number" step="0.01" min="0.01" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="TasaInteres" class="form-label">Tasa Interés mensual (%)</label>
+                            <input asp-for="TasaInteres" type="number" step="0.01" min="0" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="NumeroCuotas" class="form-label">Número Cuotas</label>
+                            <input asp-for="NumeroCuotas" type="number" step="1" min="1" class="form-control" />
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary">Calcular Cronograma</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.MensajeError))
+            {
+                <div class="alert alert-danger" role="alert">@Model.MensajeError</div>
+            }
+
+            @if (Model.ListaCuotas.Count > 0)
+            {
+                <div class="card shadow-sm">
+                    <div class="card-header">Cronograma de pagos - @Model.Cliente</div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered align-middle mb-0">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th scope="col">Cuotas</th>
+                                        <th scope="col">Capital Pagado</th>
+                                        <th scope="col">Interés</th>
+                                        <th scope="col">Total Cuota</th>
+                                        <th scope="col">Capital Pendiente</th>
+                                        <th scope="col">Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var cuota in Model.ListaCuotas)
+                                    {
+                                        <tr>
+                                            <td>@cuota.NumeroCuota</td>
+                                            <td>@cuota.CapitalPagado.ToString("N2")</td>
+                                            <td>@cuota.Interes.ToString("N2")</td>
+                                            <td>@cuota.TotalCuota.ToString("N2")</td>
+                                            <td>@cuota.CapitalPendiente.ToString("N2")</td>
+                                            <td>@cuota.Fecha.ToString("dd/MM/yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
