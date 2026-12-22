@@ -1,0 +1,136 @@
+@page
+@model Ejercicio1Model
+@{
+    ViewData["Title"] = "Ejercicio 1 - Clasificación de números";
+}
+
+<div class="number-exercise">
+    <header class="exercise-heading">
+        <p class="exercise-eyebrow">Programación Web · Razor Pages</p>
+        <h1>Ejercicio 1 - Clasificación de números</h1>
+        <p>Clasificación de listas enteras y detección de números primos.</p>
+    </header>
+
+    <section class="number-section" aria-labelledby="sample-heading">
+        <h2 id="sample-heading">Apartado A · Lista inicial</h2>
+        <div class="number-grid">
+            <article class="number-card">
+                <h3>Lista original</h3>
+                <p class="number-count">@Model.OriginalNumbers.Count elementos</p>
+                <div class="number-list">
+                    @foreach (int number in Model.OriginalNumbers)
+                    {
+                        <span class="number-chip">@number</span>
+                    }
+                </div>
+            </article>
+
+            <article class="number-card even-card">
+                <h3>Números pares</h3>
+                <p class="number-count">Total: @(Model.OriginalEvenNumbers.Count)</p>
+                @if (Model.OriginalEvenNumbers.Count > 0)
+                {
+                    <div class="number-list">
+                        @foreach (int number in Model.OriginalEvenNumbers)
+                        {
+                            <span class="number-chip">@number</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="empty-list">No hay números pares.</p>
+                }
+            </article>
+
+            <article class="number-card odd-card">
+                <h3>Números impares</h3>
+                <p class="number-count">Total: @(Model.OriginalOddNumbers.Count)</p>
+                @if (Model.OriginalOddNumbers.Count > 0)
+                {
+                    <div class="number-list">
+                        @foreach (int number in Model.OriginalOddNumbers)
+                        {
+                            <span class="number-chip">@number</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="empty-list">No hay números impares.</p>
+                }
+            </article>
+        </div>
+    </section>
+
+    <section class="number-section" aria-labelledby="random-heading">
+        <h2 id="random-heading">Apartado B · Números aleatorios</h2>
+        <p class="section-description">Se generan 20 números positivos nuevos al cargar la página (entre 1 y 100).</p>
+        <div class="number-grid">
+            <article class="number-card original-card">
+                <h3>Lista generada</h3>
+                <p class="number-count">Total: @Model.RandomNumbers.Count</p>
+                <div class="number-list">
+                    @for (int index = 0; index < Model.RandomNumbers.Count; index++)
+                    {
+                        <span class="number-chip">@Model.RandomNumbers[index]</span>
+                    }
+                </div>
+            </article>
+
+            <article class="number-card even-card">
+                <h3>Números pares</h3>
+                <p class="number-count">Total: @Model.EvenNumbers.Count</p>
+                @if (Model.EvenNumbers.Count > 0)
+                {
+                    <div class="number-list">
+                        @foreach (int number in Model.EvenNumbers)
+                        {
+                            <span class="number-chip">@number</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="empty-list">No se generaron números pares.</p>
+                }
+            </article>
+
+            <article class="number-card odd-card">
+                <h3>Números impares</h3>
+                <p class="number-count">Total: @Model.OddNumbers.Count</p>
+                @if (Model.OddNumbers.Count > 0)
+                {
+                    <div class="number-list">
+                        @foreach (int number in Model.OddNumbers)
+                        {
+                            <span class="number-chip">@number</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="empty-list">No se generaron números impares.</p>
+                }
+            </article>
+
+            <article class="number-card prime-card">
+                <h3>Números primos</h3>
+                <p class="number-count">Total: @Model.PrimeNumbers.Count</p>
+                @if (Model.PrimeNumbers.Count > 0)
+                {
+                    <div class="number-list">
+                        @foreach (int number in Model.PrimeNumbers)
+                        {
+                            <span class="number-chip">@number</span>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="empty-list">No se generaron números primos.</p>
+                }
+            </article>
+        </div>
+    </section>
+</div>
